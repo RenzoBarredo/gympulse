@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  color-scheme: dark;
+  --background: #09120d;
+  --foreground: #f1f8f1;
+  --card: #15251b;
+  --card-foreground: #f1f8f1;
+  --popover: #14271c;
+  --popover-foreground: #f1f8f1;
+  --primary: #6ef1ad;
+  --primary-foreground: #072317;
+  --secondary: #193326;
+  --secondary-foreground: #f1f8f1;
+  --muted: #1a3225;
+  --muted-foreground: #a5bcac;
+  --accent: #78e4bd;
+  --accent-foreground: #0b3020;
+  --destructive: #ff999d;
+  --border: #344b3e;
+  --input: #344b3e;
+  --ring: #6ef1ad;
+  --radius: 1.05rem;
+  --ease-gym: cubic-bezier(.22, 1, .36, 1);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - .42rem);
+  --radius-md: calc(var(--radius) - .2rem);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + .4rem);
+  --font-sans: "Inter", "Segoe UI Variable", "Segoe UI", Arial, sans-serif;
+  --font-display: "Inter", "Segoe UI Variable", "Segoe UI", Arial, sans-serif;
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  button:not(:disabled), a { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+  ::selection { background: rgba(185, 246, 107, .28); color: white; }
+}
+
+/* Atmospheric background stays behind the app; only local surfaces carry blur. */
+.page-background {
+  background-color: #09120d;
+  background-image:
+    radial-gradient(ellipse 65% 46% at 85% 1%, rgba(71, 117, 119, .19), transparent 75%),
+    radial-gradient(ellipse 48% 40% at 5% 48%, rgba(75, 96, 146, .10), transparent 83%),
+    radial-gradient(ellipse 47% 30% at 59% 100%, rgba(77, 121, 91, .075), transparent 84%),
+    linear-gradient(155deg, #0c1911 0%, #09120d 53%, #0d1b13 100%);
+}
+
+.glass-panel {
+  background: linear-gradient(144deg, rgba(28, 45, 66, .74) 0%, rgba(19, 32, 48, .78) 59%, rgba(15, 26, 41, .83) 100%);
+  border: 1px solid rgba(185, 212, 234, .13);
+  box-shadow: inset 0 1px 0 rgba(246, 251, 255, .065), 0 22px 60px rgba(0, 0, 0, .16);
+  -webkit-backdrop-filter: blur(10px) saturate(125%);
+  backdrop-filter: blur(10px) saturate(125%);
+}
+.glass-panel-soft {
+  background: linear-gradient(145deg, rgba(34, 55, 75, .4), rgba(15, 27, 44, .57));
+  border: 1px solid rgba(198, 219, 239, .12);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.glass-panel-strong {
+  background: linear-gradient(130deg, rgba(31, 55, 70, .87), rgba(14, 28, 45, .91));
+  border: 1px solid rgba(193, 221, 233, .16);
+  box-shadow: inset 0 1px rgba(255,255,255,.07), 0 26px 70px rgba(0,0,0,.22);
+  backdrop-filter: blur(10px);
+}
+.glass-tint {
+  background: linear-gradient(120deg, rgba(185,246,107,.065), rgba(104,220,233,.035) 44%, rgba(255,255,255,.025));
+}
+.gym-outline {
+  border: 1px solid rgba(205, 230, 244, .14);
+}
+.gym-divider { border-color: rgba(195, 224, 242, .1); }
+.gym-button {
+  box-shadow: 0 10px 34px rgba(185,246,107,.15), inset 0 1px 0 rgba(255,255,255,.3);
+  transition: transform .2s var(--ease-gym), box-shadow .2s ease, filter .2s ease;
+}
+@media (hover: hover) {
+  .gym-button:hover { transform: translateY(-2px); box-shadow: 0 15px 40px rgba(185,246,107,.21), inset 0 1px 0 rgba(255,255,255,.3); }
+  .glass-hover:hover { border-color: rgba(185,246,107,.28); background-color: rgba(185,246,107,.025); }
+}
+.gym-button:active { transform: translateY(0); }
+.gym-input, .form-input {
+  width: 100%; min-width: 0; min-height: 45px;
+  border: 1px solid rgba(195, 221, 238, .18); border-radius: 13px;
+  background: rgba(8, 17, 29, .71);
+  color: #f1f8f1; padding: 10px 13px; outline: none;
+  font-size: 14px;
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+  color-scheme: dark;
+}
+.gym-input:focus, .form-input:focus {
+  border-color: rgba(185,246,107,.75);
+  box-shadow: 0 0 0 3px rgba(185,246,107,.12);
+  background: rgba(9, 21, 33, .93);
+}
+.gym-input::placeholder, .form-input::placeholder { color: #91a0b2; }
+.gym-input option, .form-input option { background: #182639; color: #f1f8f1; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: .45rem;
+  color: #6ef1ad; font-size: 10px; font-weight: 800; line-height: 1.5;
+  letter-spacing: .19em; text-transform: uppercase;
+}
+.metric-card { position: relative; isolation: isolate; overflow: hidden; }
+.metric-card::before {
+  content: ""; position: absolute; left: 18px; right: 18px; top: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(185, 246, 107, .33), transparent);
+  pointer-events: none;
+}
+.metric-card::after {
+  content: ""; position: absolute; width: 115px; height: 115px; top: -60px; right: -48px;
+  border-radius: 50%; background: rgba(185,246,107,.06); filter: blur(35px);
+  pointer-events: none;
+}
+.activity-grid {
+  background-image:
+    linear-gradient(to right, rgba(172, 202, 220, .075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(172, 202, 220, .075) 1px, transparent 1px);
+  background-size: 33px 33px;
+}
+.gym-stat-label { color: #bac8d9; font-size: .8rem; font-weight: 500; }
+.gym-stat-value { color: #f9fcff; font-weight: 800; line-height: 1.1; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.gym-page-title { font-size: clamp(1.85rem, 3vw, 2.55rem); font-weight: 800; line-height: 1.15; letter-spacing: -.045em; color: #fff; }
+.gym-subheading { color: #fafcff; font-weight: 700; letter-spacing: -.025em; }
+.gym-muted { color: #a7b7c9; }
+.gym-nav-link { position: relative; isolation: isolate; }
+.gym-nav-link > * { position: relative; z-index: 1; }
+.gym-nav-link .gym-active-rail { position: absolute; left: 0; top: 22%; bottom: 22%; width: 3px; border-radius: 8px; background: var(--primary); }
+
+/* Contrast and performance fallbacks for browsers that don't support frosted blur. */
+@supports not (backdrop-filter: blur(2px)) {
+  .glass-panel { background: #18283a; }
+  .glass-panel-soft { background: #152439; }
+  .glass-panel-strong { background: #182e3a; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* Video-matched editorial green-glass theme: Verdelo-inspired palette, original GymPulse content. */
+.verdelo-workspace {
+  background: radial-gradient(ellipse 62% 40% at 69% 7%, rgba(53,111,74,.22), transparent 78%),
+              radial-gradient(ellipse 35% 28% at 9% 75%, rgba(20,83,53,.1), transparent 85%),
+              #0a120d;
+}
+.verdelo-workspace .glass-panel, .verdelo-workspace .glass-panel-strong {
+  background: linear-gradient(145deg,rgba(30,53,37,.62),rgba(18,32,23,.88));
+  border-color: rgba(184,233,191,.14);
+  box-shadow: inset 0 1px 0 rgba(232,255,239,.075),0 25px 58px rgba(0,0,0,.15);
+  backdrop-filter: blur(10px) saturate(130%);
+}
+.verdelo-workspace .glass-panel-soft {
+  background: rgba(26,46,32,.53); border-color:rgba(196,244,206,.11);
+}
+.verdelo-workspace .gym-stat-label {color:#b8cdbd}
+.verdelo-workspace .gym-stat-value {color:#f1f9f1}
+.verdelo-workspace .metric-card::after {background:rgba(110,241,173,.095)}
+.verdelo-workspace .activity-grid {
+  background-image: linear-gradient(to right,rgba(156,222,179,.065) 1px,transparent 1px),linear-gradient(to bottom,rgba(156,222,179,.065) 1px,transparent 1px)
+}
+.verdelo-workspace .gym-input,.verdelo-workspace .form-input {background:rgba(7,22,13,.68);border-color:rgba(205,239,212,.17)}
+.verdelo-workspace .gym-button {box-shadow: 0 10px 30px rgba(88,225,148,.17)}
+.verdelo-workspace .gym-button:hover {box-shadow: 0 12px 40px rgba(88,225,148,.24)}
+.training-pass {
+  isolation:isolate; overflow:hidden; position:relative;
+  background: radial-gradient(circle at 12% 0%,rgba(209,255,218,.35),transparent 44%),linear-gradient(125deg,#70e6b0 0%,#277f5d 36%,#174a39 77%,#102b22 100%);
+  box-shadow: 0 22px 54px rgba(8,18,13,.4),inset 0 1px 0 rgba(255,255,255,.36);
+}
+.training-pass::before {
+  content:"";position:absolute;right:-20%;top:-90%;width:110%;aspect-ratio:1;border:1px solid rgba(255,255,255,.16);border-radius:50%;box-shadow:0 0 0 70px rgba(255,255,255,.035),0 0 0 150px rgba(255,255,255,.02);pointer-events:none
+}
+.training-pass::after {content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 18%,rgba(255,255,255,.14) 43%,transparent 60%);opacity:.38;pointer-events:none}
+.pulse-wash {position:absolute;pointer-events:none;inset:0;background:radial-gradient(circle at 78% 5%,rgba(96,229,140,.14),transparent 45%)}
+@media (prefers-reduced-transparency:reduce) {.verdelo-workspace .glass-panel,.verdelo-workspace .glass-panel-soft,.verdelo-workspace .glass-panel-strong {background:#17271c;backdrop-filter:none}}
+
+/* Keep expensive frosted-glass work static while navigation and charts animate on the compositor. */
+@media (prefers-reduced-transparency: reduce) {
+  .glass-panel, .glass-panel-soft, .glass-panel-strong { backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
