@@ -1,4 +1,4 @@
-# GymPulse — Phase 7 Glass + Motion UI Refresh (Release Candidate)
+# GymPulse — A Web-Based Workout Performance and Fitness Progress Monitoring System for Student Gym-Goers at Batangas State University Alangilan Campus.
 
 **GymPulse: A Web-Based Workout Progress and Fitness Goal Monitoring System for Student Gym-Goers at Batangas State University**
 
